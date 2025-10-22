@@ -8,5 +8,9 @@ function PokemonCard({ pokemon }) {
     </figure>
   );
 }
+interface PokemonCard {
+name: String;
+img?: String;
+}
 
 export default PokemonCard;
