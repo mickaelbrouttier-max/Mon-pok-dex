@@ -1,16 +1,21 @@
+import type { Pokemon } from "../App";
 
-function PokemonCard({ pokemon }) {
+interface PokemonCardProps {
+  pokemon: Pokemon ;
+}
+
+function PokemonCard({ pokemon } : PokemonCardProps) {
   return (
-    <figure>  {pokemon.imgSrc?
-      <img src={pokemon.imgSrc} alt={pokemon.name}
-      /> : <p>??????????????????????????????</p>}
+    <figure>
+      {" "}
+      {pokemon.imgSrc ? (
+        <img src={pokemon.imgSrc} alt={pokemon.name} />
+      ) : (
+        <p>??????????????????????????????</p>
+      )}
       <figcaption>{pokemon.name}</figcaption>
     </figure>
   );
-}
-interface PokemonCard {
-name: String;
-img?: String;
 }
 
 export default PokemonCard;

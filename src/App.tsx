@@ -1,7 +1,13 @@
 import { useState } from "react";
 import PokemonCard from "./components/PokemonCard";
-  
-const pokemonList = [
+import NavBar from "./components/NavBar";
+
+export interface Pokemon {
+  name: string;
+  imgSrc?: string;
+}
+
+const pokemonList: Pokemon[] = [
   {
     name: "bulbasaur",
     imgSrc:
@@ -28,25 +34,18 @@ const pokemonList = [
 ];
 
 function App () {
-  const [pokemonName, setPokemonName] = useState ("bulbasaur")
+  const [pokemonName, setPokemonName] = useState("bulbasaur");
   const pokemon = pokemonList.find((pokemon) => pokemon.name === pokemonName);
 
-  if (pokemon == null){
-    throw new Error ("Invalid pokemon name")
+  if (!pokemon){
+    throw new Error ("Invalid pokemon name");
   }
+
   return (
-    <nav>{pokemonList.map((pokemon, name) =>(
-      <button key={name} onClick={() => setPokemonName(pokemon.name)}>
-          {pokemon.name}
-
-      </button>
-      ))}
     <div>
-            <PokemonCard pokemon={pokemon} />
-
-
+      <NavBar setPokemonName={setPokemonName} pokemonList={pokemonList}/>
+      <PokemonCard pokemon={pokemon} />
     </div>
-    </nav>
   );
 };
 
